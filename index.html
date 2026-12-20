@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Р РѕР·РїРѕРґС–Р» РіСЂРѕС€РµР№</title>
+<title>Розподіл грошей</title>
 
 <style>
 :root {
@@ -157,14 +157,14 @@ th { background: var(--header-bg); }
 
 <body>
 
-<h2>Р РѕР·РїРѕРґС–Р» РіСЂРѕС€РµР№</h2>
+<h2>Розподіл грошей</h2>
 
 <div class="controls">
-    <label>Р—Р°РіР°Р»СЊРЅР° СЃСѓРјР°:
-        <input type="number" id="totalSum" placeholder="Р’РІРµРґРё СЃСѓРјСѓ" inputmode="decimal">
+    <label>Загальна сума:
+        <input type="number" id="totalSum" placeholder="Введи суму" inputmode="decimal">
     </label>
 
-    <button onclick="calculate()">РџРѕСЂР°С…СѓРІР°С‚Рё</button>
+    <button onclick="calculate()">Порахувати</button>
     <button onclick="resetAll()">Reset</button>
 
     <div class="theme-switch">
@@ -179,34 +179,34 @@ th { background: var(--header-bg); }
 <table>
 <thead>
 <tr>
-<th>Р†РјКјСЏ</th>
-<th>Р§Р°СЃС‚РєР°</th>
-<th>РџСЂРёСЃСѓС‚РЅС–Р№</th>
-<th>РЎСѓРјР°</th>
-<th>вњ“</th>
+<th>Імʼя</th>
+<th>Частка</th>
+<th>Присутній</th>
+<th>Сума</th>
+<th>✓</th>
 </tr>
 </thead>
 
 <tbody>
-<!-- data-pct = С„С–РєСЃРѕРІР°РЅРёР№ РІС–РґСЃРѕС‚РѕРє; Р±РµР· РЅСЊРѕРіРѕ Р»СЋРґРёРЅР° РґС–Р»РёС‚СЊ Р·Р°Р»РёС€РѕРє РїРѕСЂС–РІРЅСѓ -->
-<tr><td>РњР°СЂС–СЏ</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
-<tr><td>РЎРѕС„С–СЏ</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
-<tr><td>Р”С–Р°РЅР°</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
-<tr><td>РЇСЂРѕСЃР»Р°РІ</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
-<tr><td>Р”С–РјР° Рњ.</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
-<tr><td>Р†СЂР°</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
-<tr><td>Р’РѕРІР°</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
-<tr><td>РћСЃС‚Р°Рї</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
-<tr><td>Р”С–РјР° Р .</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
-<tr><td>Р’С–РєР°</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
-<tr><td>РќР°СЃС‚СЏ</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
-<tr data-pct="30"><td>Р—РЎРЈ</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
-<tr data-pct="10"><td>Р—С–СЂРЅРёС†СЏ</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
+<!-- data-pct = фіксований відсоток; без нього людина ділить залишок порівну -->
+<tr><td>Марія</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
+<tr><td>Софія</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
+<tr><td>Діана</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
+<tr><td>Ярослав</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
+<tr><td>Діма М.</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
+<tr><td>Іра</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
+<tr><td>Вова</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
+<tr><td>Остап</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
+<tr><td>Діма Р.</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
+<tr><td>Віка</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
+<tr><td>Настя</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
+<tr data-pct="30"><td>ЗСУ</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
+<tr data-pct="10"><td>Зірниця</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
 </tbody>
 
 <tfoot>
 <tr>
-<td colspan="3"><b>Р—Р°РіР°Р»РѕРј</b></td>
+<td colspan="3"><b>Загалом</b></td>
 <td id="grandTotal"></td>
 <td></td>
 </tr>
@@ -237,13 +237,13 @@ function toggleTheme() {
 
 function calculate() {
     const total = parseFloat(totalSum.value.replace(",", "."));
-    if (!total || total <= 0) return alert("Р’РІРµРґС–С‚СЊ СЃСѓРјСѓ");
+    if (!total || total <= 0) return alert("Введіть суму");
 
     const rows = [...document.querySelectorAll("tbody tr")];
     const present = rows.filter(r => r.querySelector("input").checked);
-    if (present.length === 0) return alert("РќС–РєРѕРіРѕ РЅРµ РІРёР±СЂР°РЅРѕ");
+    if (present.length === 0) return alert("Нікого не вибрано");
 
-    // РѕС‡РёС‰Р°С”РјРѕ РІСЃС–С…
+    // очищаємо всіх
     rows.forEach(r => {
         const cell = r.querySelector(".result");
         cell.textContent = "";
@@ -259,17 +259,17 @@ function calculate() {
     const shares = new Map();
     let fixedSum = 0;
 
-    // С„С–РєСЃРѕРІР°РЅС– РІС–РґСЃРѕС‚РєРё
+    // фіксовані відсотки
     fixed.forEach(r => {
         const c = Math.round(totalCents * parseFloat(r.dataset.pct) / 100);
         shares.set(r, c);
         fixedSum += c;
     });
 
-    // Р·Р°Р»РёС€РѕРє РґС–Р»РёРјРѕ РїРѕСЂС–РІРЅСѓ РјС–Р¶ СЂРµС€С‚РѕСЋ
+    // залишок ділимо порівну між рештою
     const rest = totalCents - fixedSum;
     if (equal.length > 0) {
-        // РІР°РіР° Р·Р° Р·Р°РјРѕРІС‡СѓРІР°РЅРЅСЏРј 1; Сѓ РєРѕРіРѕ data-weight РјРµРЅС€Рµ, С‚РѕР№ РѕС‚СЂРёРјСѓС” РјРµРЅС€Рµ
+        // вага за замовчуванням 1; у кого data-weight менше, той отримує менше
         const weightOf = r => parseFloat(r.dataset.weight) || 1;
         const wSum = equal.reduce((s, r) => s + weightOf(r), 0);
         let given = 0;
@@ -278,21 +278,21 @@ function calculate() {
             shares.set(r, c);
             given += c;
         });
-        // РєРѕРїС–Р№РєРё, С‰Рѕ Р·Р°Р»РёС€РёР»РёСЃСЊ, РґРѕРґР°С”РјРѕ РїРµСЂС€РѕРјСѓ
+        // копійки, що залишились, додаємо першому
         shares.set(equal[0], shares.get(equal[0]) + (rest - given));
     } else if (fixed.length > 0) {
-        // СЏРєС‰Рѕ "СЂС–РІРЅРёС…" РЅРµРјР°, Р·Р°Р»РёС€РѕРє Р№РґРµ РѕСЃС‚Р°РЅРЅСЊРѕРјСѓ Р· С„С–РєСЃРѕРІР°РЅРёС…
+        // якщо "рівних" нема, залишок йде останньому з фіксованих
         const last = fixed[fixed.length - 1];
         shares.set(last, shares.get(last) + rest);
     }
 
     present.forEach(r => {
         const c = shares.get(r);
-        r.querySelector(".result").textContent = (c / 100).toFixed(2) + " РіСЂРЅ";
+        r.querySelector(".result").textContent = (c / 100).toFixed(2) + " грн";
         r.querySelector(".pct").textContent = (c / totalCents * 100).toFixed(2) + "%";
     });
 
-    grandTotal.textContent = total.toFixed(2) + " РіСЂРЅ";
+    grandTotal.textContent = total.toFixed(2) + " грн";
 }
 
 function markPaid(btn) {
@@ -310,13 +310,13 @@ function resetAll() {
     grandTotal.textContent = "";
 }
 
-// РїРµСЂРµСЂР°С…СѓРЅРѕРє РїСЂРё Р·РјС–РЅС– РіР°Р»РѕС‡РєРё
+// перерахунок при зміні галочки
 document.querySelectorAll("tbody input").forEach(c =>
     c.addEventListener("change", () => {
         if (totalSum.value) calculate();
     }));
 
-// Enter Сѓ РїРѕР»С– СЃСѓРјРё
+// Enter у полі суми
 totalSum.addEventListener("keydown", e => {
     if (e.key === "Enter") calculate();
 });
