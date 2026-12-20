@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Розподіл грошей</title>
+<title>Р РѕР·РїРѕРґС–Р» РіСЂРѕС€РµР№</title>
 
 <style>
 :root {
@@ -11,6 +11,7 @@
     --text-color: #e6e6e6;
     --table-bg: #262a30;
     --header-bg: #323843;
+    --border: #555;
     --button-bg: #3fa96b;
     --button-hover: #36945e;
     --highlight: #ffd966;
@@ -24,11 +25,8 @@ body {
     transition: 0.3s;
 }
 
-h2 {
-    margin-bottom: 12px;
-}
+h2 { margin-bottom: 12px; }
 
-/* ===== CONTROLS ===== */
 .controls {
     display: flex;
     align-items: center;
@@ -50,7 +48,6 @@ input[type=number] {
     border: none;
 }
 
-/* ===== BUTTONS ===== */
 button {
     padding: 8px 16px;
     background: var(--button-bg);
@@ -62,16 +59,13 @@ button {
     transition: background 0.2s, transform 0.1s, box-shadow 0.1s;
 }
 
-button:hover {
-    background: var(--button-hover);
-}
+button:hover { background: var(--button-hover); }
 
 button:active {
     transform: translateY(2px);
     box-shadow: 0 1px 0 rgba(0,0,0,0.3);
 }
 
-/* ===== THEME SWITCH ===== */
 .theme-switch {
     display: flex;
     align-items: center;
@@ -84,9 +78,7 @@ button:active {
     height: 26px;
 }
 
-.toggle-container input {
-    display: none;
-}
+.toggle-container input { display: none; }
 
 .toggle-slider {
     position: absolute;
@@ -109,15 +101,9 @@ button:active {
     transition: 0.3s;
 }
 
-input:checked + .toggle-slider {
-    background: #2196f3;
-}
+input:checked + .toggle-slider { background: #2196f3; }
+input:checked + .toggle-slider:before { transform: translateX(26px); }
 
-input:checked + .toggle-slider:before {
-    transform: translateX(26px);
-}
-
-/* ===== TABLE ===== */
 table {
     border-collapse: collapse;
     width: 100%;
@@ -125,14 +111,12 @@ table {
 }
 
 th, td {
-    border: 1px solid #555;
+    border: 1px solid var(--border);
     padding: 8px;
     text-align: center;
 }
 
-th {
-    background: var(--header-bg);
-}
+th { background: var(--header-bg); }
 
 .result {
     font-weight: bold;
@@ -146,15 +130,7 @@ th {
     font-weight: bold;
 }
 
-/* ===== MOBILE: HIDE COEF & FIT TABLE ===== */
 @media (max-width: 768px) {
-
-    /* ховаємо колонку "Коеф." */
-    th:nth-child(2),
-    td.coef {
-        display: none;
-    }
-
     th, td {
         padding: 6px 4px;
         font-size: 14px;
@@ -165,37 +141,30 @@ th {
         font-size: 14px;
     }
 
-    table input[type="checkbox"] {
-        transform: scale(1.1);
-    }
+    table input[type="checkbox"] { transform: scale(1.1); }
 
     .controls {
         flex-direction: column;
         align-items: stretch;
     }
 
-    button {
-        width: 100%;
-    }
+    button { width: 100%; }
 
-    .theme-switch {
-        justify-content: center;
-    }
-
+    .theme-switch { justify-content: center; }
 }
 </style>
 </head>
 
 <body>
 
-<h2>Розподіл грошей</h2>
+<h2>Р РѕР·РїРѕРґС–Р» РіСЂРѕС€РµР№</h2>
 
 <div class="controls">
-    <label>Загальна сума:
-        <input type="number" id="totalSum" placeholder="Введи суму">
+    <label>Р—Р°РіР°Р»СЊРЅР° СЃСѓРјР°:
+        <input type="number" id="totalSum" placeholder="Р’РІРµРґРё СЃСѓРјСѓ" inputmode="decimal">
     </label>
 
-    <button onclick="calculate()">Порахувати</button>
+    <button onclick="calculate()">РџРѕСЂР°С…СѓРІР°С‚Рё</button>
     <button onclick="resetAll()">Reset</button>
 
     <div class="theme-switch">
@@ -210,30 +179,34 @@ th {
 <table>
 <thead>
 <tr>
-<th>Імʼя</th>
-<th>Коеф.</th>
-<th>Присутній</th>
-<th>Сума</th>
-<th>✓</th>
+<th>Р†РјКјСЏ</th>
+<th>Р§Р°СЃС‚РєР°</th>
+<th>РџСЂРёСЃСѓС‚РЅС–Р№</th>
+<th>РЎСѓРјР°</th>
+<th>вњ“</th>
 </tr>
 </thead>
 
 <tbody>
-<tr><td>Софія</td><td class="coef">200</td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
-<tr><td>Діма</td><td class="coef">110</td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
-<tr><td>Ярик</td><td class="coef">110</td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
-<tr><td>Діана</td><td class="coef">110</td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
-<tr><td>Маруся</td><td class="coef">110</td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
-<tr><td>Аріна</td><td class="coef">60</td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
-<tr><td>Соля</td><td class="coef">60</td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
-<tr><td>Марія</td><td class="coef">60</td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
-<tr><td>ЗСУ</td><td class="coef">100</td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
-<tr><td>Гурт</td><td class="coef">80</td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">✓</button></td></tr>
+<!-- data-pct = С„С–РєСЃРѕРІР°РЅРёР№ РІС–РґСЃРѕС‚РѕРє; Р±РµР· РЅСЊРѕРіРѕ Р»СЋРґРёРЅР° РґС–Р»РёС‚СЊ Р·Р°Р»РёС€РѕРє РїРѕСЂС–РІРЅСѓ -->
+<tr><td>РњР°СЂС–СЏ</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
+<tr><td>РЎРѕС„С–СЏ</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
+<tr><td>Р”С–Р°РЅР°</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
+<tr><td>РЇСЂРѕСЃР»Р°РІ</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
+<tr><td>Р”С–РјР° Рњ.</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
+<tr><td>Р†СЂР°</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
+<tr><td>Р’РѕРІР°</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
+<tr><td>РћСЃС‚Р°Рї</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
+<tr><td>Р”С–РјР° Р .</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
+<tr><td>Р’С–РєР°</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
+<tr><td>РќР°СЃС‚СЏ</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
+<tr data-pct="30"><td>Р—РЎРЈ</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
+<tr data-pct="10"><td>Р—С–СЂРЅРёС†СЏ</td><td class="pct"></td><td><input type="checkbox" checked></td><td class="result"></td><td><button onclick="markPaid(this)">вњ“</button></td></tr>
 </tbody>
 
 <tfoot>
 <tr>
-<td colspan="3"><b>Загалом</b></td>
+<td colspan="3"><b>Р—Р°РіР°Р»РѕРј</b></td>
 <td id="grandTotal"></td>
 <td></td>
 </tr>
@@ -241,56 +214,85 @@ th {
 </table>
 
 <script>
+const totalSum = document.getElementById("totalSum");
+const themeToggle = document.getElementById("themeToggle");
+const grandTotal = document.getElementById("grandTotal");
+
 function toggleTheme() {
+    const s = document.documentElement.style;
     if (themeToggle.checked) {
-        document.documentElement.style.setProperty('--bg-color', '#f4f6f8');
-        document.documentElement.style.setProperty('--text-color', '#222');
-        document.documentElement.style.setProperty('--table-bg', '#fff');
-        document.documentElement.style.setProperty('--header-bg', '#ddd');
+        s.setProperty('--bg-color', '#f4f6f8');
+        s.setProperty('--text-color', '#222');
+        s.setProperty('--table-bg', '#fff');
+        s.setProperty('--header-bg', '#ddd');
+        s.setProperty('--border', '#bbb');
     } else {
-        document.documentElement.style.setProperty('--bg-color', '#1c1f24');
-        document.documentElement.style.setProperty('--text-color', '#e6e6e6');
-        document.documentElement.style.setProperty('--table-bg', '#262a30');
-        document.documentElement.style.setProperty('--header-bg', '#323843');
+        s.setProperty('--bg-color', '#1c1f24');
+        s.setProperty('--text-color', '#e6e6e6');
+        s.setProperty('--table-bg', '#262a30');
+        s.setProperty('--header-bg', '#323843');
+        s.setProperty('--border', '#555');
     }
 }
 
 function calculate() {
-    const total = parseFloat(totalSum.value);
-    if (!total || total <= 0) return alert("Введіть суму");
+    const total = parseFloat(totalSum.value.replace(",", "."));
+    if (!total || total <= 0) return alert("Р’РІРµРґС–С‚СЊ СЃСѓРјСѓ");
 
-    const rows = document.querySelectorAll("tbody tr");
-    let sumCoef = 0;
+    const rows = [...document.querySelectorAll("tbody tr")];
+    const present = rows.filter(r => r.querySelector("input").checked);
+    if (present.length === 0) return alert("РќС–РєРѕРіРѕ РЅРµ РІРёР±СЂР°РЅРѕ");
 
-    rows.forEach(r => {
-        if (r.querySelector("input").checked)
-            sumCoef += +r.querySelector(".coef").textContent;
-    });
-
-    let used = 0;
+    // РѕС‡РёС‰Р°С”РјРѕ РІСЃС–С…
     rows.forEach(r => {
         const cell = r.querySelector(".result");
-        if (r.querySelector("input").checked) {
-            const val = total * r.querySelector(".coef").textContent / sumCoef;
-            cell.textContent = val.toFixed(2) + " грн";
-            used += val;
-            cell.classList.remove("paid");
-        } else {
-            cell.textContent = "";
-        }
+        cell.textContent = "";
+        cell.classList.remove("paid");
+        r.querySelector(".pct").textContent = "";
     });
 
-    const diff = total - used;
-    for (let i = rows.length - 1; i >= 0; i--) {
-        const cell = rows[i].querySelector(".result");
-        if (cell.textContent) {
-            cell.textContent =
-                (parseFloat(cell.textContent) + diff).toFixed(2) + " грн";
-            break;
-        }
+    const totalCents = Math.round(total * 100);
+
+    const fixed = present.filter(r => r.dataset.pct);
+    const equal = present.filter(r => !r.dataset.pct);
+
+    const shares = new Map();
+    let fixedSum = 0;
+
+    // С„С–РєСЃРѕРІР°РЅС– РІС–РґСЃРѕС‚РєРё
+    fixed.forEach(r => {
+        const c = Math.round(totalCents * parseFloat(r.dataset.pct) / 100);
+        shares.set(r, c);
+        fixedSum += c;
+    });
+
+    // Р·Р°Р»РёС€РѕРє РґС–Р»РёРјРѕ РїРѕСЂС–РІРЅСѓ РјС–Р¶ СЂРµС€С‚РѕСЋ
+    const rest = totalCents - fixedSum;
+    if (equal.length > 0) {
+        // РІР°РіР° Р·Р° Р·Р°РјРѕРІС‡СѓРІР°РЅРЅСЏРј 1; Сѓ РєРѕРіРѕ data-weight РјРµРЅС€Рµ, С‚РѕР№ РѕС‚СЂРёРјСѓС” РјРµРЅС€Рµ
+        const weightOf = r => parseFloat(r.dataset.weight) || 1;
+        const wSum = equal.reduce((s, r) => s + weightOf(r), 0);
+        let given = 0;
+        equal.forEach(r => {
+            const c = Math.round(rest * weightOf(r) / wSum);
+            shares.set(r, c);
+            given += c;
+        });
+        // РєРѕРїС–Р№РєРё, С‰Рѕ Р·Р°Р»РёС€РёР»РёСЃСЊ, РґРѕРґР°С”РјРѕ РїРµСЂС€РѕРјСѓ
+        shares.set(equal[0], shares.get(equal[0]) + (rest - given));
+    } else if (fixed.length > 0) {
+        // СЏРєС‰Рѕ "СЂС–РІРЅРёС…" РЅРµРјР°, Р·Р°Р»РёС€РѕРє Р№РґРµ РѕСЃС‚Р°РЅРЅСЊРѕРјСѓ Р· С„С–РєСЃРѕРІР°РЅРёС…
+        const last = fixed[fixed.length - 1];
+        shares.set(last, shares.get(last) + rest);
     }
 
-    grandTotal.textContent = total.toFixed(2) + " грн";
+    present.forEach(r => {
+        const c = shares.get(r);
+        r.querySelector(".result").textContent = (c / 100).toFixed(2) + " РіСЂРЅ";
+        r.querySelector(".pct").textContent = (c / totalCents * 100).toFixed(2) + "%";
+    });
+
+    grandTotal.textContent = total.toFixed(2) + " РіСЂРЅ";
 }
 
 function markPaid(btn) {
@@ -303,9 +305,21 @@ function resetAll() {
         r.textContent = "";
         r.classList.remove("paid");
     });
+    document.querySelectorAll(".pct").forEach(p => p.textContent = "");
     document.querySelectorAll("tbody input").forEach(c => c.checked = true);
     grandTotal.textContent = "";
 }
+
+// РїРµСЂРµСЂР°С…СѓРЅРѕРє РїСЂРё Р·РјС–РЅС– РіР°Р»РѕС‡РєРё
+document.querySelectorAll("tbody input").forEach(c =>
+    c.addEventListener("change", () => {
+        if (totalSum.value) calculate();
+    }));
+
+// Enter Сѓ РїРѕР»С– СЃСѓРјРё
+totalSum.addEventListener("keydown", e => {
+    if (e.key === "Enter") calculate();
+});
 </script>
 
 </body>
